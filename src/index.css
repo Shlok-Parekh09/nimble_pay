@@ -1,0 +1,399 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "driver.js/dist/driver.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.65rem;
+  --background: #f5f8fc;
+  --foreground: #172438;
+  --card: #ffffff;
+  --card-foreground: #172438;
+  --popover: #ffffff;
+  --popover-foreground: #172438;
+  --primary: #174f9a;
+  --primary-foreground: #ffffff;
+  --secondary: #e4effb;
+  --secondary-foreground: #193c69;
+  --muted: #eaf1f9;
+  --muted-foreground: #51637b;
+  --accent: #deecfb;
+  --accent-foreground: #193c69;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #d4dfed;
+  --input: #bdcde1;
+  --ring: #275ea4;
+  --chart-1: #174f9a;
+  --chart-2: #4b8eb4;
+  --chart-3: #7866ad;
+  --chart-4: #7a973a;
+  --chart-5: #b96c49;
+  --sidebar: #edf4fc;
+  --sidebar-foreground: #172438;
+  --sidebar-primary: #174f9a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #deebfa;
+  --sidebar-accent-foreground: #193c69;
+  --sidebar-border: #d4dfed;
+  --sidebar-ring: #275ea4;
+}
+.dark {
+  --background: #101a2a;
+  --foreground: #edf4ff;
+  --card: #18263b;
+  --card-foreground: #edf4ff;
+  --popover: #18263b;
+  --popover-foreground: #edf4ff;
+  --primary: #91c5ff;
+  --primary-foreground: #102039;
+  --secondary: #22344e;
+  --secondary-foreground: #e4eeff;
+  --muted: #25364e;
+  --muted-foreground: #afc2dc;
+  --accent: #293f5c;
+  --accent-foreground: #edf4ff;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #334862;
+  --input: #455c79;
+  --ring: #91c5ff;
+  --chart-1: #91c5ff;
+  --chart-2: #8bbbd4;
+  --chart-3: #b9a3eb;
+  --chart-4: #c0d584;
+  --chart-5: #e8a381;
+  --sidebar: #152238;
+  --sidebar-foreground: #edf4ff;
+  --sidebar-primary: #91c5ff;
+  --sidebar-primary-foreground: #102039;
+  --sidebar-accent: #293f5c;
+  --sidebar-accent-foreground: #edf4ff;
+  --sidebar-border: #334862;
+  --sidebar-ring: #91c5ff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+  }
+
+  /* Premium UI Styles */
+  .glass-effect {
+    @apply backdrop-blur-xl bg-background/60 border-b border-black/5 dark:border-white/10;
+  }
+
+  .nav-link-hover {
+    @apply relative overflow-hidden transition-colors;
+  }
+  
+  .nav-link-hover::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-primary origin-right scale-x-0 transition-transform duration-300 ease-out;
+  }
+  
+  .nav-link-hover:hover::after {
+    @apply origin-left scale-x-100;
+  }
+
+  .hero-mesh {
+    background-image: 
+      radial-gradient(at 0% 0%, color-mix(in srgb, var(--primary), transparent 97%) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, color-mix(in srgb, var(--primary), transparent 98.5%) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, color-mix(in srgb, var(--primary), transparent 97%) 0, transparent 50%);
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .button-glow {
+    @apply relative overflow-hidden;
+  }
+  
+  .button-glow::before {
+    content: '';
+    @apply absolute inset-0 bg-white/20 -translate-x-full skew-x-12 transition-transform duration-1000 ease-out pointer-events-none;
+  }
+  
+  .button-glow:hover::before {
+    @apply translate-x-[200%];
+  }
+}
+
+
+/* Public homepage palette. Authenticated screens retain their wallet theme. */
+.landing-theme {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #111b28;
+  --card: #fff;
+  --card-foreground: #111b28;
+  --popover: #fff;
+  --popover-foreground: #111b28;
+  --primary: #0755a6;
+  --primary-foreground: #fff;
+  --secondary: #e0f1fc;
+  --secondary-foreground: #10355b;
+  --muted: #eef7fc;
+  --muted-foreground: #42566c;
+  --accent: #e1f3ff;
+  --accent-foreground: #102d4a;
+  --border: #caddea;
+  --input: #a7c3d5;
+  --ring: #0755a6;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.landing-theme .hero-mesh {
+  background: linear-gradient(145deg, #fff 8%, #e6f6ff 73%, #cdefff);
+}
+
+.landing-theme .glass-effect { border-color: var(--border); }
+.landing-theme .nimble-logo { content: url("/nimble-blue.svg"); }
+
+.wallet-art { animation: wallet-art-enter 480ms cubic-bezier(.2,.7,.2,1) both; }
+.wallet-art-orbit { animation: wallet-art-orbit 8s ease-in-out infinite alternate; }
+.wallet-receipt-enter { animation: wallet-receipt-enter 240ms ease-out both; }
+
+@keyframes wallet-art-enter {
+  from { opacity: .45; transform: translateY(10px) rotate(-3deg) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wallet-art-orbit {
+  from { transform: translate(-5%, 3%) rotate(-8deg); }
+  to { transform: translate(5%, -3%) rotate(8deg); }
+}
+@keyframes wallet-receipt-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wallet-art, .wallet-art-orbit, .wallet-receipt-enter { animation: none; }
+}
+
+.personal-workspace {
+  --background:#f8f8fc;
+  --foreground:#171626;
+  --card:#fff;
+  --card-foreground:#241d3b;
+  --primary:#614ceb;
+  --primary-foreground:#fff;
+  --muted:#eeebf8;
+  --muted-foreground:#5d5672;
+  --secondary:#ece8ff;
+  --secondary-foreground:#3b2a92;
+  --accent:#ede9ff;
+  --accent-foreground:#362489;
+  --border:#ddd6ee;
+  --input:#d2c7ea;
+  --ring:#7961ed;
+  --sidebar:#f1edf9;
+  --sidebar-foreground:#241d3b;
+  --sidebar-primary:#5135cb;
+  --sidebar-primary-foreground:#fff;
+  --sidebar-accent:#e6deff;
+  --sidebar-accent-foreground:#382476;
+  --sidebar-border:#ddd6ee;
+  --sidebar-ring:#7961ed;
+  --popover:#fff;
+  --popover-foreground:#241d3b;
+  color-scheme:light;
+  background:var(--background);
+  color:var(--foreground);
+}
+.wallet-app-bar { background: var(--background); }
+.wallet-screen {
+  background-image: linear-gradient(45deg, transparent 85%, color-mix(in srgb, var(--primary) 5%, transparent) 85%, transparent 97%);
+}
+.dark .personal-workspace {
+  --background:#181329;
+  --foreground:#f4efff;
+  --card:#241c37;
+  --card-foreground:#f4efff;
+  --primary:#b9a8ff;
+  --primary-foreground:#22164f;
+  --muted:#302643;
+  --muted-foreground:#c3b9d5;
+  --secondary:#352853;
+  --secondary-foreground:#f4efff;
+  --accent:#392b57;
+  --accent-foreground:#efe7ff;
+  --border:#443758;
+  --input:#5a4872;
+  --ring:#b9a8ff;
+  --sidebar:#201832;
+  --sidebar-foreground:#f4efff;
+  --sidebar-primary:#b9a8ff;
+  --sidebar-primary-foreground:#22164f;
+  --sidebar-accent:#36294f;
+  --sidebar-accent-foreground:#f4efff;
+  --sidebar-border:#443758;
+  --sidebar-ring:#b9a8ff;
+  --popover:#241c37;
+  --popover-foreground:#f4efff;
+  color-scheme:dark;
+}
+
+.wallet-chart-grid {
+  background-image: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), var(--border) calc(25% - 1px) 25%);
+}
+
+.wallet-reference-icon {
+  background-image: url("/wallet-reference-icons.png");
+  background-size: 400% 400%;
+  background-repeat: no-repeat;
+}
+.dark .wallet-reference-icon { filter: invert(1) hue-rotate(180deg); }
+.wallet-quick-action {
+  background-image: url("/wallet-reference-quick-actions.png");
+  background-repeat: no-repeat;
+  mix-blend-mode: multiply;
+}
+.dark .wallet-quick-action { mix-blend-mode: normal; border-radius: .75rem; }
+
+.wallet-activity-art {
+  vertical-align: middle;
+  background-image: url("/wallet-reference-activity.png");
+  background-size: 600% 300%;
+  background-repeat: no-repeat;
+}
+.wallet-activity-segments { background: #eaf0f4; }
+.dark .wallet-activity-segments { background: var(--muted); }
+.wallet-activity-status { background: var(--muted); color: var(--muted-foreground); }
+.wallet-activity-status[data-tone="scheduled"] { background: #ddd4ff; color: #5139c4; }
+.wallet-activity-status[data-tone="requested"] { background: #ffe85b; color: #403200; }
+.wallet-activity-status[data-tone="completed"] { background: #6a51ec; color: white; }
+
+
+.wallet-settings-icon {
+  background-image: url("/wallet-reference-settings.png");
+  background-size: 600% 400%;
+  background-repeat: no-repeat;
+}
+.dark .wallet-settings-icon { filter: invert(1) hue-rotate(180deg); }
+.wallet-settings-background {
+  background-image:
+    linear-gradient(45deg, transparent 82%, color-mix(in srgb, var(--primary) 5%, transparent) 82%, transparent 94%),
+    linear-gradient(45deg, transparent 11%, color-mix(in srgb, var(--primary) 4%, transparent) 11%, transparent 23%);
+}
+
+
+.wallet-password-icon {
+  background-image: url("/wallet-reference-password-icons.png");
+  background-size: 400% 100%;
+  background-repeat: no-repeat;
+}
+.wallet-password-form { min-height: min(48rem, calc(100svh - 7rem)); }
+.wallet-recovery-art {
+  mask-image: radial-gradient(circle 63px at 66px 65px, black 98%, transparent),
+    radial-gradient(circle 19px at 113px 20px, black 98%, transparent);
+}
+@media (min-width: 640px) {
+  .wallet-password-form { min-height: min(46rem, calc(100svh - 11rem)); }
+}
+
+.reference-card-face {
+  --card-line: #ffffff29;
+  background-color: #dea18e;
+  background-image:
+    radial-gradient(circle at 76% 60%, transparent 0 24%, var(--card-line) 24.3% 24.6%, transparent 25%),
+    radial-gradient(circle at 84% 71%, transparent 0 26%, var(--card-line) 26.3% 26.6%, transparent 27%),
+    radial-gradient(circle at 91% 84%, transparent 0 27%, var(--card-line) 27.3% 27.6%, transparent 28%),
+    radial-gradient(circle at 96% 107%, transparent 0 32%, var(--card-line) 32.3% 32.6%, transparent 33%),
+    linear-gradient(120deg, var(--card-start, #dea18e), var(--card-end, #dea18e));
+  text-shadow: 0 1px 2px #24152c36;
+}
+.reference-card-face[data-design="violet"] { --card-start: #7355eb; --card-end: #8053bd; --card-line: #ffffff19; }
+.reference-card-face[data-design="blue"] { --card-start: #355fe2; --card-end: #368bc7; }
+.reference-card-face[data-design="mint"] { --card-start: #237966; --card-end: #38a38c; }
+.reference-card-face[data-design="midnight"] { --card-start: #252744; --card-end: #50407e; }
+.reference-deposit-track { appearance: none; background: transparent; cursor: pointer; }
+.reference-deposit-track::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 99px;
+  background: linear-gradient(to right, #6952ef 0 var(--deposit-progress), #bfb2ff var(--deposit-progress) 100%);
+}
+.reference-deposit-track::-moz-range-track {
+  height: 6px; border-radius: 99px;
+  background: linear-gradient(to right, #6952ef 0 var(--deposit-progress), #bfb2ff var(--deposit-progress) 100%);
+}
+.reference-deposit-track::-webkit-slider-thumb {
+  appearance: none; width: 23px; height: 23px; border-radius: 50%; margin-top: -8.5px;
+  background: #6952ef; box-shadow: 0 2px 4px #3823843d;
+}
+.reference-deposit-track::-moz-range-thumb {
+  width: 23px; height: 23px; border-radius: 50%; border: 0;
+  background: #6952ef; box-shadow: 0 2px 4px #3823843d;
+}
+.wallet-home-wave {
+  background:
+    repeating-radial-gradient(ellipse at 96% -115%, transparent 0 48px, #ffffff60 49px 51px, transparent 52px 62px),
+    #d6e2fb;
+}
+.dark .wallet-home-wave {
+  background:
+    repeating-radial-gradient(ellipse at 96% -115%, transparent 0 48px, #ffffff28 49px 51px, transparent 52px 62px),
+    #392f56;
+}
+.wallet-home-service-icon {
+  background-image: url("/wallet-reference-home-services.png");
+  background-size: 400% 300%;
+  background-repeat: no-repeat;
+}
+.dark .wallet-home-service-icon { filter: invert(1) hue-rotate(180deg); }
+.nimble-hero-art { transition: transform 350ms ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .nimble-hero-art:hover { transform: translateY(-4px) rotate(-.5deg); }
+}
+.wallet-balance-eye {
+  background-image: url("/wallet-reference-balance-eyes.png");
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+}

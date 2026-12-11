@@ -1,0 +1,37 @@
+.service-scene {
+  aspect-ratio: 1;
+  max-width: min(20rem, 43svh);
+  background-repeat: no-repeat;
+  background-size: 300% 200%;
+  margin-inline: auto;
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent),
+    linear-gradient(to bottom, transparent, black 7%, black 93%, transparent);
+  mask-composite: intersect;
+}
+
+.service-option {
+  min-width: 0;
+  cursor: pointer;
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.service-option:hover { border-color: var(--service-accent); }
+.service-tint {
+  color: var(--service-ink);
+  background: var(--service-paper);
+}
+.service-directory-tile:hover .service-tint { transform: translateY(-2px); }
+.service-directory-tile .service-tint { transition: transform .18s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .service-option, .service-directory-tile .service-tint { transition: none; }
+  .service-directory-tile:hover .service-tint { transform: none; }
+}
+
+.service-amount-input { appearance: textfield; }
+.service-amount-input::-webkit-inner-spin-button,
+.service-amount-input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
